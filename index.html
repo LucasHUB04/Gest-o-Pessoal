@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Financeira Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav id="nav-bar">
+        <div class="logo">FinTech Admin</div>
+        <ul>
+            <li><a href="/" class="active">Visão Geral</a></li>
+            <li><a href="/relatorios">Relatórios</a></li>
+            <li><a href="#" id="btn-limpar-form">🔄 Limpar</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="header-title">
+            <h1>💰 Gestão Financeira Inteligente</h1>
+            <p>Insira seus dados mensais e receba análise completa com insights personalizados e projeções anuais.</p>
+        </div>
+
+        <!-- Painel de Resumo Rápido -->
+        <div id="painel-resumo" class="resumo-rapido hidden">
+            <div class="resumo-card">
+                <div class="resumo-icon">📊</div>
+                <div class="resumo-info">
+                    <span class="resumo-label">Último Saldo</span>
+                    <span class="resumo-valor" id="resumo-ultimo-saldo">R$ 0,00</span>
+                </div>
+            </div>
+            <div class="resumo-card">
+                <div class="resumo-icon">📈</div>
+                <div class="resumo-info">
+                    <span class="resumo-label">Média Mensal</span>
+                    <span class="resumo-valor" id="resumo-media">R$ 0,00</span>
+                </div>
+            </div>
+            <div class="resumo-card">
+                <div class="resumo-icon">💼</div>
+                <div class="resumo-info">
+                    <span class="resumo-label">Total de Lançamentos</span>
+                    <span class="resumo-valor" id="resumo-total">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-grid">
+            <section class="card form-section">
+                <h2>📝 Lançamento Mensal</h2> 
+                
+                <div class="input-group">
+                    <label for="ganhos">💰 Ganhos Totais (R$):</label>
+                    <input type="number" id="ganhos" placeholder="Ex: 5000.00" step="0.01">
+                    <span class="input-hint">Salário, rendimentos, freelances, etc.</span>
+                </div>
+
+                <h3 class="divider">💸 Despesas</h3>
+                
+                <div class="input-group">
+                    <label for="casa">🏠 Financiamento, Água, Luz, Internet (R$):</label>
+                    <input type="number" id="casa" placeholder="Ex: 1500.00" step="0.01">
+                    <span class="input-hint">Custos fixos de moradia e utilidades</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="compra">🛒 Compras / Avulsos (R$):</label>
+                    <input type="number" id="compra" placeholder="Ex: 800.00" step="0.01">
+                    <span class="input-hint">Supermercado, delivery, compras online</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="gasolina">⛽ Gasolina / Transporte (R$):</label>
+                    <input type="number" id="gasolina" placeholder="Ex: 300.00" step="0.01">
+                    <span class="input-hint">Combustível, Uber, transporte público</span>
+                </div>
+
+                <div class="form-footer">
+                    <button id="btn-enviar" class="btn-primary">
+                        <span class="btn-icon">🚀</span>
+                        <span class="btn-text">Processar e Analisar</span>
+                    </button>
+                    <p class="form-hint">Os dados serão salvos automaticamente no histórico</p>
+                </div>
+            </section>
+
+            <section id="dashboard-result" class="card result-section hidden">
+                <h2>📊 Dashboard & Projeções</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box saldo-box">
+                        <h4>Saldo do Mês</h4>
+                        <p id="res-saldo" class="highlight">R$ 0,00</p>
+                        <div class="stat-indicator" id="saldo-indicator"></div>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Total de Despesas</h4>
+                        <p id="res-despesas">R$ 0,00</p>
+                    </div>
+                </div>
+
+                <!-- Indicadores Visuais -->
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Taxa de Economia</span>
+                        <span id="taxa-economia">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-economia"></div>
+                    </div>
+                    <p class="progress-hint" id="economia-hint">Meta: 20-30% dos ganhos</p>
+                </div>
+
+                <div class="projection-box">
+                    <h3>📅 Projeção Anual (12 meses)</h3>
+                    <ul>
+                        <li>Ganhos no Ano: <strong id="proj-ganhos">R$ 0,00</strong></li>
+                        <li>Despesas no Ano: <strong id="proj-despesas">R$ 0,00</strong></li>
+                        <li>Acúmulo / Sobra no Ano: <strong id="proj-saldo" class="highlight-blue">R$ 0,00</strong></li>
+                    </ul>
+                </div>
+
+                <div class="insights-box">
+                    <h3>💡 Análise Inteligente & Conselhos</h3>
+                    <ul id="lista-sugestoes">
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-novo-lancamento" class="btn-secondary">
+                        ➕ Novo Lançamento
+                    </button>
+                    <a href="/relatorios" class="btn-secondary">
+                        📈 Ver Relatórios Completos
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

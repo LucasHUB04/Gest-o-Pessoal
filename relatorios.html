@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Gestão Financeira Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='relatorios.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <nav id="nav-bar">
+        <div class="logo">FinTech Admin</div>
+        <ul>
+            <li><a href="/">Visão Geral</a></li>
+            <li><a href="/relatorios" class="active">Relatórios</a></li>
+            <li><a href="#" id="btn-exportar-csv">📥 Exportar CSV</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="header-title">
+            <h1>📊 Centro de Análise & Relatórios</h1>
+            <p>Visualize tendências, compare períodos e tome decisões baseadas em dados</p>
+        </div>
+
+        <!-- Cards de Resumo -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="card-icon">💰</div>
+                <div class="card-content">
+                    <h3>Média de Ganhos</h3>
+                    <p class="card-value" id="stat-media-ganhos">R$ 0,00</p>
+                    <span class="card-label">Por período</span>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon">📉</div>
+                <div class="card-content">
+                    <h3>Média de Despesas</h3>
+                    <p class="card-value" id="stat-media-despesas">R$ 0,00</p>
+                    <span class="card-label">Por período</span>
+                </div>
+            </div>
+
+            <div class="summary-card highlight-card">
+                <div class="card-icon">💵</div>
+                <div class="card-content">
+                    <h3>Saldo Médio</h3>
+                    <p class="card-value" id="stat-media-saldo">R$ 0,00</p>
+                    <span class="card-label">Economia mensal</span>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <h3>Total de Registros</h3>
+                    <p class="card-value" id="stat-total-registros">0</p>
+                    <span class="card-label">Lançamentos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Gráficos -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📈 Evolução Mensal - Ganhos vs Despesas</h2>
+                        <p class="card-subtitle">Últimos 12 meses</p>
+                    </div>
+                    <canvas id="grafico-evolucao"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>💵 Análise de Saldo no Tempo</h2>
+                        <p class="card-subtitle">Tendência de economia</p>
+                    </div>
+                    <canvas id="grafico-saldo"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Análise de Despesas por Categoria -->
+        <div class="analysis-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h2>🎯 Distribuição de Despesas</h2>
+                    <p class="card-subtitle">Média por categoria</p>
+                </div>
+                <canvas id="grafico-pizza"></canvas>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>📊 Categorias ao Longo do Tempo</h2>
+                    <p class="card-subtitle">Evolução das despesas</p>
+                </div>
+                <canvas id="grafico-categorias"></canvas>
+            </div>
+        </div>
+
+        <!-- Extremos e Insights -->
+        <div class="insights-section">
+            <div class="card insight-card success-card">
+                <h3>🏆 Melhor Mês</h3>
+                <div class="insight-content">
+                    <p class="insight-date" id="melhor-data">--</p>
+                    <p class="insight-value" id="melhor-saldo">R$ 0,00</p>
+                    <div class="insight-details">
+                        <span>Ganhos: <strong id="melhor-ganhos">R$ 0,00</strong></span>
+                        <span>Despesas: <strong id="melhor-despesas">R$ 0,00</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card insight-card warning-card">
+                <h3>⚠️ Pior Mês</h3>
+                <div class="insight-content">
+                    <p class="insight-date" id="pior-data">--</p>
+                    <p class="insight-value" id="pior-saldo">R$ 0,00</p>
+                    <div class="insight-details">
+                        <span>Ganhos: <strong id="pior-ganhos">R$ 0,00</strong></span>
+                        <span>Despesas: <strong id="pior-despesas">R$ 0,00</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card insight-card info-card">
+                <h3>💡 Análise Geral</h3>
+                <div class="insight-content">
+                    <ul class="insight-list" id="analise-geral">
+                        <li>Carregando dados...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabela de Histórico -->
+        <div class="card">
+            <div class="card-header">
+                <h2>📋 Histórico Detalhado</h2>
+                <div class="table-controls">
+                    <button id="btn-atualizar" class="btn-secondary">🔄 Atualizar</button>
+                </div>
+            </div>
+            
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Ganhos</th>
+                            <th>Casa/Contas</th>
+                            <th>Compras</th>
+                            <th>Gasolina</th>
+                            <th>Total Despesas</th>
+                            <th>Saldo</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-historico">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 2rem;">
+                                Carregando dados...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='relatorios.js') }}"></script>
+</body>
+</html>
